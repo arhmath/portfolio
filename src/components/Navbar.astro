@@ -1,0 +1,60 @@
+---
+import { contact } from "../data";
+
+const navItems = [
+  { href: "#karya", label: "Karya" },
+  { href: "#tentang", label: "Tentang" },
+  { href: "#keahlian", label: "Keahlian" },
+  { href: "#pengalaman", label: "Pengalaman" },
+  { href: "#sertifikat", label: "Sertifikat" },
+];
+---
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#atas">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Arham<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navigasi utama">
+      <ul>
+        {navItems.map((item) => (
+          <li><a href={item.href} data-nav-link={item.href.slice(1)}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="btn-nav-gh" href={contact.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-outline btn-nav-cta" href="#kontak">Hubungi saya</a>
+      <button class="menu-trigger" id="menu-open" type="button" aria-haspopup="dialog" aria-controls="mobile-menu">
+        Menu
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="mobile-dialog" aria-labelledby="mobile-menu-title">
+  <div class="mobile-dialog-head">
+    <h2 id="mobile-menu-title">Navigasi</h2>
+    <button class="btn btn-outline btn-sm" id="menu-close" type="button">Tutup</button>
+  </div>
+  <nav aria-label="Menu mobile">
+    <ul class="mobile-nav-list">
+      {navItems.map((item, i) => (
+        <li>
+          <a href={item.href}>
+            <small>0{i + 1}</small>
+            <span>{item.label}</span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href="#kontak">
+          <small>06</small>
+          <span>Hubungi saya</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</dialog>

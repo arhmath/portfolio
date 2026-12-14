@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Works from "../components/sections/Works.astro";
+import Manifesto from "../components/sections/Manifesto.astro";
+import Skills from "../components/sections/Skills.astro";
+import Journey from "../components/sections/Journey.astro";
+import Contact from "../components/sections/Contact.astro";
+---
+<Base
+  title="Arham Athillah · Web Developer & Visual Designer"
+  description="Portofolio Arham Athillah, mahasiswa Informatika UIN Sunan Kalijaga Yogyakarta. Frontend, backend, dan desain visual."
+>
+  <Navbar />
+  <main>
+    <Hero />
+    <Works />
+    <Manifesto />
+    <Skills />
+    <Journey />
+    <Contact />
+  </main>
+  <script src="../scripts/portfolio.ts"></script>
+</Base>

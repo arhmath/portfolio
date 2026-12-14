@@ -1,0 +1,56 @@
+---
+import { contact } from "../../data";
+---
+<section id="kontak" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-banner">
+      <div class="banner-shapes" aria-hidden="true">
+        <span class="b-shape b-coral"></span>
+        <span class="b-shape b-green"></span>
+        <span class="b-shape b-gold"></span>
+      </div>
+
+      <div class="contact-copy">
+        <p class="eyebrow eyebrow-light">Terbuka untuk magang &amp; proyek</p>
+        <h2 id="contact-title">Sedang mencari teman satu tim?</h2>
+        <p class="contact-lead">
+          Saya terbuka untuk kesempatan magang web developer maupun desain visual. Jika ada proyek atau posisi yang pas, mari langsung ngobrol.
+        </p>
+        <div class="contact-actions">
+          {contact.email ? (
+            <a class="btn btn-marigold" href={`mailto:${contact.email}`}>
+              <span>Kirim email ke Arham</span>
+              <span class="btn-dot" aria-hidden="true"></span>
+            </a>
+          ) : (
+            <span class="btn btn-todo-light">Email belum diisi: tambahkan di <code>src/data.ts</code></span>
+          )}
+          <a class="btn btn-light-outline" href={contact.github} target="_blank" rel="noopener">
+            Lihat GitHub arhmath
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#atas">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Arham<span class="brand-dot">.</span></span>
+      </a>
+      <p>Portofolio Arham Athillah · Informatika UIN Sunan Kalijaga Yogyakarta.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#karya">Karya</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href={contact.github} target="_blank" rel="noopener">GitHub</a>
+      <a href="#atas">Kembali ke atas</a>
+    </div>
+  </div>
+</footer>

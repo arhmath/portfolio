@@ -1,0 +1,15 @@
+{
+  "name": "arham-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "animejs": "^5.0.1",
+    "astro": "^5.0.0",
+    "gsap": "^3.12.5"
+  }
+}

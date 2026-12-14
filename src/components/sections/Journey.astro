@@ -1,0 +1,123 @@
+---
+import { journey, certs, certDriveUrl } from "../../data";
+const VISIBLE_LIMIT = 6;
+---
+<section id="pengalaman" class="section journey" aria-labelledby="journey-title">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <p class="eyebrow">Pengalaman</p>
+        <h2 id="journey-title">Perjalanan sejauh ini</h2>
+      </div>
+      <p class="section-sub">
+        Peran organisasi, fasilitasi, dan kegiatan kampus yang membentuk cara kerja tim saya.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <span class="timeline-track" aria-hidden="true"><i class="timeline-fill"></i></span>
+      <ol class="timeline-list">
+        {journey.map((j) => (
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <p class="timeline-when">{j.when}</p>
+            <div class="timeline-body">
+              <h3>{j.role}</h3>
+              <p class="timeline-where">{j.where}</p>
+              <p class="timeline-note">{j.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="sertifikat" class="section certs" aria-labelledby="certs-title">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <p class="eyebrow">Sertifikat · {certs.length} tersimpan</p>
+        <h2 id="certs-title">Arsip sertifikat</h2>
+      </div>
+      <p class="section-sub">
+        Klik baris mana saja untuk membuka foto sertifikat dalam pop-up. Tambah data baru di <code>src/data.ts</code> dan taruh fotonya di <code>public/certs/</code>.
+      </p>
+    </div>
+
+    <ol class="cert-archive" data-cert-list>
+      {certs.map((c, i) => (
+        <li class="cert-row-wrap" data-cert-extra={i >= VISIBLE_LIMIT ? "true" : undefined} hidden={i >= VISIBLE_LIMIT}>
+          <button
+            type="button"
+            class="cert-row"
+            data-cert-open={i}
+            data-cert-title={c.title}
+            data-cert-by={c.by}
+            data-cert-img={c.img}
+            aria-haspopup="dialog"
+            aria-controls="cert-modal"
+          >
+            <span class="cert-row-num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="cert-row-main">
+              <strong>{c.title}</strong>
+              <small>{c.by}</small>
+            </span>
+            <span class="cert-row-action">Lihat foto</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+
+    {certs.length > VISIBLE_LIMIT && (
+      <div class="cert-more-wrap">
+        <button type="button" class="btn btn-outline" id="cert-toggle-more" aria-expanded="false">
+          Tampilkan semua ({certs.length} sertifikat)
+        </button>
+      </div>
+    )}
+
+    <div class="cert-drive-box">
+      <div>
+        <strong>Sertifikat Dicoding by DBS Foundation &amp; arsip lengkap</strong>
+        <p>Seluruh sertifikat kelas dan kelulusan program Dicoding by DBS tersimpan rapi dalam satu folder Google Drive.</p>
+      </div>
+      {certDriveUrl ? (
+        <a class="btn btn-marigold" href={certDriveUrl} target="_blank" rel="noopener">
+          Buka folder Google Drive
+        </a>
+      ) : (
+        <span class="btn btn-outline btn-todo-drive">Link Google Drive: isi <code>certDriveUrl</code> di <code>src/data.ts</code></span>
+      )}
+    </div>
+  </div>
+
+  <!-- Pop-up lightbox foto sertifikat -->
+  <dialog id="cert-modal" class="cert-modal" aria-labelledby="cert-modal-title">
+    <div class="cert-modal-box">
+      <div class="cert-modal-head">
+        <p class="cert-modal-counter" id="cert-modal-counter">01 / {String(certs.length).padStart(2, "0")}</p>
+        <button type="button" class="btn btn-outline btn-sm" id="cert-modal-close">Tutup</button>
+      </div>
+
+      <div class="cert-modal-stage">
+        <div class="cert-modal-ph" id="cert-modal-ph">
+          <strong>Foto sertifikat belum ditemukan</strong>
+          <p>Taruh file gambarmu di <code id="cert-modal-path">public/certs/</code></p>
+        </div>
+        <img id="cert-modal-img" src="" alt="" width="960" height="680" hidden />
+      </div>
+
+      <div class="cert-modal-foot">
+        <div class="cert-modal-info">
+          <h3 id="cert-modal-title"></h3>
+          <p id="cert-modal-by"></p>
+        </div>
+        <div class="cert-modal-nav">
+          <button type="button" class="btn btn-outline btn-sm" id="cert-prev" aria-label="Sertifikat sebelumnya">Sebelumnya</button>
+          <button type="button" class="btn btn-marigold btn-sm" id="cert-next" aria-label="Sertifikat berikutnya">Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>

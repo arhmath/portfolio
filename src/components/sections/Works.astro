@@ -1,0 +1,78 @@
+---
+import { projects } from "../../data";
+
+const themes = ["tone-coral", "tone-espresso", "tone-green", "tone-marigold", "tone-rust"];
+---
+<section id="karya" class="section works" aria-labelledby="works-title">
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <p class="eyebrow">Karya Pilihan</p>
+        <h2 id="works-title">Proyek yang pernah dibangun</h2>
+      </div>
+      <p class="section-sub">
+        Arahkan kursor ke salah satu panel untuk langsung melihat tampilan proyek dan ringkasannya.
+      </p>
+    </div>
+
+    <div class="showcase" role="list" aria-label="Daftar proyek Arham">
+      {projects.map((p, i) => (
+        <article
+          class={`work-panel ${themes[i % themes.length]} ${i === 0 ? "is-expanded" : ""}`}
+          data-work-panel={i}
+          role="listitem"
+        >
+          <button
+            type="button"
+            class="work-trigger"
+            aria-expanded={i === 0 ? "true" : "false"}
+            aria-controls={`work-detail-${i}`}
+            data-work-trigger={i}
+          >
+            <span class="work-index">0{i + 1}</span>
+            <span class="work-short-title">{p.title}</span>
+            <span class="work-status-tag">{p.done ? "Selesai" : "Pengembangan"}</span>
+          </button>
+
+          <div id={`work-detail-${i}`} class="work-content">
+            <div class="work-thumb">
+              <span class="work-ph">Screenshot<br /><code>public{p.img}</code></span>
+              <img
+                src={p.img}
+                alt={`Tampilan ${p.title}`}
+                width="1280"
+                height="720"
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+                onerror="this.remove()"
+              />
+            </div>
+
+            <div class="work-info">
+              <div class="work-meta-row">
+                <span class="work-num">Proyek 0{i + 1}</span>
+                <span class="work-pill">{p.done ? "Selesai" : "Dalam pengembangan"}</span>
+              </div>
+              <h3>{p.title}</h3>
+              <p class="work-sub">{p.sub}</p>
+              <p class="work-desc">{p.desc}</p>
+            </div>
+
+            <div class="work-foot">
+              <ul class="work-stack" aria-label={`Teknologi ${p.title}`}>
+                {p.stack.map((s) => <li>{s}</li>)}
+              </ul>
+              {p.link ? (
+                <a class="btn btn-panel-action" href={p.link} target="_blank" rel="noopener">
+                  Kunjungi {p.title}
+                </a>
+              ) : (
+                <span class="work-offline-note">Tanpa tautan publik</span>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

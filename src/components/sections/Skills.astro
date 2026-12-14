@@ -1,0 +1,82 @@
+---
+import { classes } from "../../data";
+
+const pillars = [
+  {
+    title: "Frontend interaktif & responsif",
+    desc: "Membangun antarmuka cepat dengan React, Next.js, Astro, dan gerak yang membantu navigasi.",
+  },
+  {
+    title: "Backend & pengelolaan data",
+    desc: "Menyusun alur data, database, dan autentikasi memakai Python, Django, Laravel, PostgreSQL, Supabase, maupun Firebase.",
+  },
+  {
+    title: "Desain UI dan materi visual",
+    desc: "Merancang antarmuka di Figma hingga poster, pamflet, dan banner untuk kebutuhan acara maupun produk.",
+  },
+  {
+    title: "Eksperimen IoT & publikasi web",
+    desc: "Mengintegrasikan sensor perangkat keras serta mengelola container dan deployment di Docker, Proxmox VE, Vercel, dan Railway.",
+  },
+];
+---
+<section id="keahlian" class="section skills" aria-labelledby="skills-title">
+  <div class="container skills-grid">
+    <div class="skills-interactive">
+      <div class="skills-tabs" role="tablist" aria-label="Kategori keahlian">
+        {classes.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`skill-tab-${i}`}
+            class={`skill-tab ${i === 0 ? "is-active" : ""}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls={`skill-panel-${i}`}
+            data-skill-tab={i}
+          >
+            <span class="skill-tab-num">0{i + 1}</span>
+            <span>{c.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="skills-stage">
+        {classes.map((c, i) => (
+          <div
+            id={`skill-panel-${i}`}
+            role="tabpanel"
+            aria-labelledby={`skill-tab-${i}`}
+            class={`skill-panel ${i === 0 ? "is-active" : ""}`}
+            data-skill-panel={i}
+            hidden={i !== 0}
+          >
+            <p class="skill-panel-kicker">Perangkat &amp; bahasa · 0{i + 1}</p>
+            <h3>{c.name}</h3>
+            <ul class="skill-chips" aria-label={`Daftar skill ${c.name}`}>
+              {c.skills.map((s) => <li class="skill-chip">{s}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="skills-pillars">
+      <p class="eyebrow">Keahlian</p>
+      <h2 id="skills-title">Empat jalur yang saya kuasai</h2>
+      <p class="skills-lead">
+        Dari antarmuka browser, logika server, desain grafis, sampai eksperimen perangkat IoT.
+      </p>
+      <ul class="pillar-list">
+        {pillars.map((item) => (
+          <li class="pillar-item">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

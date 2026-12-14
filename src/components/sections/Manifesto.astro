@@ -1,0 +1,133 @@
+---
+import { projects, classes } from "../../data";
+
+const chapters = [
+  {
+    id: "kerja",
+    label: "Cara Kerja",
+    tag: "STRUKTUR · EKSEKUSI",
+    title: "Mulai dari logika, tutup dengan detail visual.",
+    body: "Setiap proyek saya mulai dari struktur data dan alur pengguna agar fungsinya solid. Setelah itu baru tampilan, tipografi, dan ritme geraknya dirapikan hingga nyaman dipakai di layar besar maupun ponsel.",
+  },
+  {
+    id: "fokus",
+    label: "Fokus Kini",
+    tag: "MAGANG · PROYEK WEB",
+    title: "Terbuka untuk magang web developer & desain visual.",
+    body: "Saat ini aktif mengembangkan Lokara serta merawat proyek seperti MathQuest dan Deen. Saya mencari tim tempat saya bisa ikut membangun produk nyata dari ide sampai rilis.",
+  },
+  {
+    id: "latar",
+    label: "Latar Belakang",
+    tag: "UIN SUNAN KALIJAGA",
+    title: "Informatika dengan selera grafis.",
+    body: "Berkuliah di Informatika UIN Sunan Kalijaga Yogyakarta dengan sekitar 2 tahun jam terbang mengerjakan aplikasi web, sistem IoT, serta desain poster, pamflet, dan banner.",
+  },
+];
+---
+<section id="tentang" class="section about" aria-labelledby="about-title">
+  <!-- Pita tipografi kinetik GSAP yang bereaksi terhadap kecepatan scroll -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track" data-ribbon>
+      <span>ARHAM ATHILLAH</span><i></i>
+      <span>WEB DEVELOPER</span><i></i>
+      <span>DESAIN VISUAL</span><i></i>
+      <span>YOGYAKARTA</span><i></i>
+      <span>UIN SUNAN KALIJAGA</span><i></i>
+      <span>ARHAM ATHILLAH</span><i></i>
+      <span>WEB DEVELOPER</span><i></i>
+      <span>DESAIN VISUAL</span><i></i>
+      <span>YOGYAKARTA</span><i></i>
+      <span>UIN SUNAN KALIJAGA</span><i></i>
+    </div>
+  </div>
+
+  <div class="container about-shell">
+    <!-- Kolom kiri: Kartu potret editorial dengan GSAP clip-path veil + DrawSVG -->
+    <div class="about-visual">
+      <div class="about-photo-frame" data-photo-reveal>
+        <img
+          src="/arham.jpg"
+          alt="Arham Athillah"
+          width="520"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="about-photo-bar">
+          <div>
+            <strong>Arham Athillah</strong>
+            <span>Informatika · Yogyakarta</span>
+          </div>
+          <svg class="about-sig" viewBox="0 0 110 26" width="110" height="26" aria-hidden="true">
+            <path
+              class="sig-path"
+              d="M4 19 C 24 6, 46 22, 68 11 C 84 3, 96 15, 106 9"
+              fill="none"
+              stroke="#f5c13d"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kolom kanan: Dossier interaktif dengan GSAP Flip + ScrambleTextPlugin -->
+    <div class="about-dossier">
+      <p class="eyebrow">Tentang Saya</p>
+      <h2 id="about-title" class="about-heading">Di balik layar.</h2>
+
+      <div class="dossier-switch" role="tablist" aria-label="Profil Arham">
+        <span class="dossier-indicator" data-flip-indicator aria-hidden="true"></span>
+        {chapters.map((ch, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`about-tab-${ch.id}`}
+            class={`dossier-tab ${i === 0 ? "is-active" : ""}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-controls={`about-panel-${ch.id}`}
+            data-about-tab={i}
+            data-scramble-tag={ch.tag}
+          >
+            {ch.label}
+          </button>
+        ))}
+      </div>
+
+      <p class="dossier-tag" data-about-tag>{chapters[0].tag}</p>
+
+      <div class="dossier-panels">
+        {chapters.map((ch, i) => (
+          <div
+            id={`about-panel-${ch.id}`}
+            role="tabpanel"
+            aria-labelledby={`about-tab-${ch.id}`}
+            class={`dossier-panel ${i === 0 ? "is-active" : ""}`}
+            data-about-panel={i}
+            hidden={i !== 0}
+          >
+            <h3>{ch.title}</h3>
+            <p>{ch.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <dl class="dossier-metrics">
+        <div class="metric-cell">
+          <dd data-count={projects.length}>0{projects.length}</dd>
+          <dt>Proyek nyata</dt>
+        </div>
+        <div class="metric-cell">
+          <dd data-count={classes.length}>0{classes.length}</dd>
+          <dt>Bidang keahlian</dt>
+        </div>
+        <div class="metric-cell">
+          <dd>~2 th</dd>
+          <dt>Jam terbang</dt>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
