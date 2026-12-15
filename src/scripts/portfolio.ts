@@ -306,29 +306,70 @@ function initChoreography() {
     ease: createSpring({ stiffness: 200, damping: 16 }),
   });
 
-  // Gerak bentuk kolase terhubung dengan scroll (tanpa loop tak terbatas)
+  // Gerak bentuk kolase tetap hidup lembut + paralaks 3D kursor (GSAP quickTo + Anime.js)
+  $$<HTMLElement>('[data-kinetic="float"]').forEach((el, i) => {
+    animate(el, {
+      translateY: [0, i % 2 === 0 ? -10 : 10],
+      rotate: [0, i % 2 === 0 ? 3 : -3],
+      duration: 2800 + i * 450,
+      alternate: true,
+      loop: true,
+      ease: "inOutSine",
+    });
+  });
+
   $$<HTMLElement>('[data-kinetic="spin"]').forEach((el, i) => {
-    gsap.to(el, {
-      rotation: i % 2 === 0 ? 110 : -110,
-      ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.9 },
+    animate(el, {
+      rotate: i % 2 === 0 ? [0, 360] : [360, 0],
+      duration: 18000 + i * 4000,
+      loop: true,
+      ease: "linear",
     });
   });
 
   animate($$(".shape-wave rect"), {
     scaleY: [0.55, 1.15],
     transformOrigin: "50% 50%",
-    delay: stagger(70, { start: 300 }),
-    duration: 700,
+    delay: stagger(90, { start: 250 }),
+    duration: 650,
     alternate: true,
-    loop: 3,
+    loop: true,
     ease: "inOutSine",
   });
+
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const heroEl = $(".hero");
+    const portrait = $(".collage-portrait");
+    const rotX = gsap.quickTo(portrait, "rotationX", { duration: 0.7, ease: "power3.out" });
+    const rotY = gsap.quickTo(portrait, "rotationY", { duration: 0.7, ease: "power3.out" });
+    const depthLayers = $$<HTMLElement>("[data-parallax]").map((el) => ({
+      d: Number(el.dataset.parallax || 0),
+      x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" }),
+      y: gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" }),
+    }));
+
+    heroEl.addEventListener("pointermove", (e) => {
+      const nx = e.clientX / innerWidth - 0.5;
+      const ny = e.clientY / innerHeight - 0.5;
+      rotY(nx * 10);
+      rotX(-ny * 8);
+      depthLayers.forEach((l) => {
+        l.x(-nx * l.d * 1.1);
+        l.y(-ny * l.d * 0.8);
+      });
+    }, { passive: true });
+
+    heroEl.addEventListener("pointerleave", () => {
+      rotX(0);
+      rotY(0);
+      depthLayers.forEach((l) => { l.x(0); l.y(0); });
+    }, { passive: true });
+  }
 
   $$<HTMLElement>("[data-parallax]").forEach((el) => {
     const depth = Number(el.dataset.parallax || 0);
     gsap.to(el, {
-      y: depth * -2,
+      yPercent: depth * -0.45,
       ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.8 },
     });
@@ -344,15 +385,21 @@ function initChoreography() {
     scrollTrigger: { trigger: ".showcase", start: "top 84%", once: true },
   });
 
-  // Tentang Saya: Pita tipografi meluncur halus mengikuti scroll
-  gsap.to("[data-ribbon]", {
-    xPercent: -28,
+  // Tentang Saya: Pita tipografi berjalan mulus + akselerasi saat scroll
+  const ribbonTween = gsap.to("[data-ribbon]", {
+    xPercent: -50,
+    duration: 24,
     ease: "none",
-    scrollTrigger: {
-      trigger: ".about",
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 0.7,
+    repeat: -1,
+  });
+  ScrollTrigger.create({
+    trigger: ".about",
+    start: "top bottom",
+    end: "bottom top",
+    onUpdate: (self) => {
+      const boost = 1 + Math.min(3.5, Math.abs(self.getVelocity()) / 600);
+      gsap.to(ribbonTween, { timeScale: boost, duration: 0.25, overwrite: "auto" });
+      gsap.to(ribbonTween, { timeScale: 1, duration: 0.8, delay: 0.15, overwrite: false });
     },
   });
 
@@ -367,7 +414,7 @@ function initChoreography() {
       { clipPath: "inset(14% 0% 14% 0% round 26px)", opacity: 0.3 },
       { clipPath: "inset(0% 0% 0% 0% round 26px)", opacity: 1, duration: 1.05, ease: "expo.out" }
     )
-    .from(photoImg, { scale: 1.16, duration: 1.15, ease: "power3.out" }, 0)
+    .from(photoImg, { scale: 1.32, duration: 1.15, ease: "power3.out" }, 0)
     .from(".sig-path", { drawSVG: "0%", duration: 1.1, ease: "power2.inOut" }, 0.35);
 
   // Dossier kanan masuk bertahap + angka fakta nyata
