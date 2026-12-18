@@ -236,27 +236,54 @@ if (toggleMoreCerts) {
 /* ================= 5c. Formulir Kontak Langsung ================= */
 const contactForm = $<HTMLFormElement>("#contact-form");
 const contactStatus = $<HTMLElement>("#contact-status");
-contactForm.addEventListener("submit", (e) => {
+const submitBtn = $<HTMLButtonElement>(".btn-submit", contactForm);
+const submitLabel = $("span", submitBtn);
+
+contactForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const name = $<HTMLInputElement>("#contact-name").value.trim();
-  const msg = $<HTMLTextAreaElement>("#contact-msg").value.trim();
+  const nameEl = $<HTMLInputElement>("#contact-name");
+  const msgEl = $<HTMLTextAreaElement>("#contact-msg");
+  const name = nameEl.value.trim();
+  const message = msgEl.value.trim();
   const targetEmail = contactForm.dataset.email || "arhamathillah13@gmail.com";
 
-  if (!name || !msg) {
+  if (!name || !message) {
     contactStatus.textContent = "Isi nama dan pesan terlebih dahulu sebelum mengirim.";
     contactStatus.classList.add("is-error");
     contactStatus.hidden = false;
-    (!name ? $<HTMLInputElement>("#contact-name") : $<HTMLTextAreaElement>("#contact-msg")).focus();
+    (!name ? nameEl : msgEl).focus();
     return;
   }
 
+  submitBtn.disabled = true;
+  submitLabel.textContent = "Mengirim...";
   contactStatus.classList.remove("is-error");
-  contactStatus.textContent = `Membuka aplikasi email untuk mengirim ke ${targetEmail}...`;
+  contactStatus.textContent = "Sedang mengirim pesan...";
   contactStatus.hidden = false;
 
-  const subject = encodeURIComponent(`Pesan Portofolio dari ${name}`);
-  const body = encodeURIComponent(`Halo Arham,\n\nNama: ${name}\n\n${msg}`);
-  window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name,
+        message,
+        _subject: `Pesan Portofolio dari ${name}`,
+        _template: "table",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === "false") throw new Error(data.message || "Gagal mengirim");
+
+    contactStatus.textContent = "Pesan terkirim ke email Arham. Terima kasih!";
+    contactForm.reset();
+  } catch {
+    contactStatus.classList.add("is-error");
+    contactStatus.textContent = `Gagal mengirim langsung. Silakan cek koneksi atau hubungi ${targetEmail}.`;
+  } finally {
+    submitBtn.disabled = false;
+    submitLabel.textContent = "Kirim ke Email";
+  }
 });
 
 /* ================= 6. Koreografi GSAP + Anime.js ================= */
