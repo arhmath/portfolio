@@ -30,36 +30,6 @@ const pillars = [
   },
 ];
 
-const rolesMatrix = [
-  {
-    title: "Frontend & Animasi",
-    tone: "role-coral",
-    bullets: [
-      "Antarmuka responsif dengan React, Next.js, Astro & Vite",
-      "Koreografi scroll & interaktif memakai GSAP dan Three.js",
-      "Video & gerak terprogram dengan Remotion",
-    ],
-  },
-  {
-    title: "Backend, Data & Infra",
-    tone: "role-green",
-    bullets: [
-      "API & logika server dengan Python, Django, dan Laravel",
-      "Database relasional & realtime: PostgreSQL, Supabase, Firebase",
-      "Container & deploy di Docker, Proxmox VE, Vercel, Railway",
-    ],
-  },
-  {
-    title: "Desain Visual & IoT",
-    tone: "role-gold",
-    bullets: [
-      "Perancangan UI/UX di Figma hingga sistem komponen",
-      "Desain grafis acara & produk: poster, pamflet, banner",
-      "Integrasi sensor ESP32, Blynk, serta prototipe Unity",
-    ],
-  },
-];
-
 const lanes = [
   {
     label: "Frontend & Animasi",
@@ -123,41 +93,27 @@ const lanes = [
 
     <div class="skills-cutout-layout">
       <div class="skills-cutout" aria-hidden="true">
-        <div class="skills-cutout-halo"></div>
         <img
           src="/arham-foto.png"
           alt=""
-          width="460"
-          height="580"
+          width="520"
+          height="640"
           loading="lazy"
           decoding="async"
         />
       </div>
 
-      <div class="skills-right">
-        <div class="pillar-cards">
-          {pillars.map((item) => (
-            <article class={`pillar-card ${item.tone}`}>
-              <div class="pillar-card-top">
-                <span class="pillar-card-num">{item.num}</span>
-                <span class="pillar-card-tag">{item.tag}</span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </article>
-          ))}
-        </div>
-
-        <div class="roles-matrix" aria-label="Ringkasan peran dan keahlian">
-          {rolesMatrix.map((col) => (
-            <div class={`role-col ${col.tone}`}>
-              <h3>{col.title}</h3>
-              <ul>
-                {col.bullets.map((b) => <li>{b}</li>)}
-              </ul>
+      <div class="pillar-cards">
+        {pillars.map((item) => (
+          <article class={`pillar-card ${item.tone}`}>
+            <div class="pillar-card-top">
+              <span class="pillar-card-num">{item.num}</span>
+              <span class="pillar-card-tag">{item.tag}</span>
             </div>
-          ))}
-        </div>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
       </div>
     </div>
   </div>

@@ -422,19 +422,18 @@ function initChoreography() {
     },
   });
 
-  // Potret Tentang: GSAP clip-path buka tirai + zoom halus + DrawSVG garis tanda tangan
+  // Potret Tentang: GSAP reveal halus tanpa pembungkus
   const photoFrame = $("[data-photo-reveal]");
   const photoImg = $("img", photoFrame);
-  gsap.timeline({
+  gsap.from(photoImg, {
+    y: 40,
+    opacity: 0,
+    scale: 0.95,
+    duration: 1.0,
+    ease: "expo.out",
+    clearProps: "transform",
     scrollTrigger: { trigger: photoFrame, start: "top 82%", once: true },
-  })
-    .fromTo(
-      photoFrame,
-      { clipPath: "inset(14% 0% 14% 0% round 26px)", opacity: 0.3 },
-      { clipPath: "inset(0% 0% 0% 0% round 26px)", opacity: 1, duration: 1.05, ease: "expo.out" }
-    )
-    .from(photoImg, { scale: 1.32, duration: 1.15, ease: "power3.out" }, 0)
-    .from(".sig-path", { drawSVG: "0%", duration: 1.1, ease: "power2.inOut" }, 0.35);
+  });
 
   // Dossier kanan masuk bertahap + angka fakta nyata
   gsap.from(".about-dossier > *", {
