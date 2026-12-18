@@ -279,49 +279,7 @@ if (toggleMoreCerts) {
   });
 }
 
-/* ================= 5c. Pop-up CV Utuh + Formulir Kontak Langsung ================= */
-const cvModal = $<HTMLDialogElement>("#cv-modal");
-const cvSrc = cvModal.dataset.cvSrc || "/cv-arham.pdf";
-const cvLoading = $<HTMLElement>("#cv-loading");
-const cvEmpty = $<HTMLElement>("#cv-empty");
-const cvFrame = $<HTMLIFrameElement>("#cv-frame");
-const cvDownload = $<HTMLAnchorElement>("#cv-download");
-let cvChecked = false;
-
-async function openCvModal() {
-  if (mobileDialog.open) mobileDialog.close();
-  if (!cvModal.open) {
-    cvModal.showModal();
-    if (!reduced()) {
-      gsap.fromTo(cvModal, { opacity: 0, y: 20, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" });
-    }
-  }
-  if (cvChecked) return;
-  cvLoading.hidden = false;
-  cvEmpty.hidden = true;
-  cvFrame.hidden = true;
-  try {
-    const res = await fetch(cvSrc, { method: "HEAD" });
-    const isPdf = res.ok && (res.headers.get("content-type")?.includes("pdf") ?? true);
-    cvChecked = true;
-    cvLoading.hidden = true;
-    if (isPdf) {
-      cvFrame.src = cvSrc;
-      cvFrame.hidden = false;
-      cvDownload.hidden = false;
-    } else {
-      cvEmpty.hidden = false;
-    }
-  } catch {
-    cvLoading.hidden = true;
-    cvEmpty.hidden = false;
-  }
-}
-
-$$<HTMLButtonElement>("[data-cv-open]").forEach((btn) => btn.addEventListener("click", openCvModal));
-$("#cv-modal-close").addEventListener("click", () => cvModal.close());
-cvModal.addEventListener("click", (e) => { if (e.target === cvModal) cvModal.close(); });
-
+/* ================= 5c. Formulir Kontak Langsung ================= */
 const contactForm = $<HTMLFormElement>("#contact-form");
 const contactStatus = $<HTMLElement>("#contact-status");
 contactForm.addEventListener("submit", (e) => {
@@ -519,7 +477,7 @@ function initChoreography() {
     });
   });
 
-  // Keahlian: pilar masuk berurutan
+  // Keahlian: pilar masuk berurutan + 3 jalur marquee teknologi GSAP
   gsap.from(".pillar-item", {
     x: 24,
     opacity: 0,
@@ -527,6 +485,18 @@ function initChoreography() {
     stagger: 0.1,
     ease: "power3.out",
     scrollTrigger: { trigger: ".pillar-list", start: "top 84%", once: true },
+  });
+
+  $$<HTMLElement>("[data-tech-marquee]").forEach((track, i) => {
+    const dir = track.dataset.techMarquee;
+    const dur = 26 + i * 4;
+    const tween = dir === "right"
+      ? gsap.fromTo(track, { xPercent: -50 }, { xPercent: 0, duration: dur, ease: "none", repeat: -1 })
+      : gsap.to(track, { xPercent: -50, duration: dur, ease: "none", repeat: -1 });
+
+    const viewport = track.parentElement!;
+    viewport.addEventListener("pointerenter", () => gsap.to(tween, { timeScale: 0.18, duration: 0.4 }));
+    viewport.addEventListener("pointerleave", () => gsap.to(tween, { timeScale: 1, duration: 0.5 }));
   });
 
   // Pengalaman: garis waktu tergambar mengikuti scroll

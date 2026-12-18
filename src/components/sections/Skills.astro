@@ -19,6 +19,54 @@ const pillars = [
     desc: "Mengintegrasikan sensor perangkat keras serta mengelola container dan deployment di Docker, Proxmox VE, Vercel, dan Railway.",
   },
 ];
+const lanes = [
+  {
+    label: "Frontend & Animasi",
+    tone: "lane-coral",
+    dir: "left",
+    items: [
+      { name: "React", code: "Re" },
+      { name: "Next.js", code: "Nx" },
+      { name: "Astro", code: "As" },
+      { name: "Vite", code: "Vt" },
+      { name: "GSAP", code: "Gs" },
+      { name: "Three.js", code: "3D" },
+      { name: "Remotion", code: "Rm" },
+    ],
+  },
+  {
+    label: "Backend, Database & Infra",
+    tone: "lane-green",
+    dir: "right",
+    items: [
+      { name: "Python", code: "Py" },
+      { name: "Django", code: "Dj" },
+      { name: "Laravel", code: "Lv" },
+      { name: "PostgreSQL", code: "Pg" },
+      { name: "Supabase", code: "Sb" },
+      { name: "Firebase", code: "Fb" },
+      { name: "Docker", code: "Dk" },
+      { name: "Proxmox VE", code: "Px" },
+      { name: "Vercel", code: "Vc" },
+      { name: "Railway", code: "Rw" },
+    ],
+  },
+  {
+    label: "Desain, IoT & Alur Kerja",
+    tone: "lane-espresso",
+    dir: "left",
+    items: [
+      { name: "Figma", code: "Fg" },
+      { name: "UI/UX", code: "Ux" },
+      { name: "IoT", code: "Io" },
+      { name: "ESP32", code: "E3" },
+      { name: "Blynk", code: "Bl" },
+      { name: "Git", code: "Gt" },
+      { name: "GitHub", code: "Gh" },
+      { name: "Unity", code: "Un" },
+    ],
+  },
+];
 ---
 <section id="keahlian" class="section skills" aria-labelledby="skills-title">
   <div class="container skills-grid">
@@ -77,6 +125,43 @@ const pillars = [
           </li>
         ))}
       </ul>
+    </div>
+  </div>
+
+  <div class="container tech-showcase" aria-labelledby="tech-title">
+    <div class="tech-head">
+      <div>
+        <p class="eyebrow">Teknologi &amp; Perangkat</p>
+        <h3 id="tech-title">Alat yang dipakai sehari-hari</h3>
+      </div>
+      <p class="tech-sub">Arahkan kursor ke salah satu jalur untuk memperlambat laju.</p>
+    </div>
+
+    <div class="tech-lanes">
+      {lanes.map((lane) => (
+        <div class={`tech-lane ${lane.tone}`}>
+          <div class="tech-lane-label">
+            <span class="lane-dot" aria-hidden="true"></span>
+            <span>{lane.label}</span>
+          </div>
+          <div class="tech-viewport">
+            <ul class="tech-track" data-tech-marquee={lane.dir}>
+              {lane.items.map((item) => (
+                <li class="tech-tag">
+                  <span class="tech-mono" aria-hidden="true">{item.code}</span>
+                  <span>{item.name}</span>
+                </li>
+              ))}
+              {lane.items.map((item) => (
+                <li class="tech-tag" aria-hidden="true">
+                  <span class="tech-mono">{item.code}</span>
+                  <span>{item.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>

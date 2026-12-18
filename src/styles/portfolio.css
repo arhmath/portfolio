@@ -159,8 +159,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
 .mobile-dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 .mobile-dialog-head h2 { font-size: 26px; }
 .mobile-nav-list { list-style: none; padding: 0; display: grid; gap: 4px; }
-.mobile-nav-list a,
-.mobile-cv-btn {
+.mobile-nav-list a {
   width: 100%; border: 0; background: transparent; color: inherit; text-align: left;
   display: flex; align-items: baseline; gap: 14px;
   min-height: 48px; padding: 10px 8px; border-bottom: 1px solid var(--line);
@@ -533,6 +532,65 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
   .skills-tabs { grid-template-columns: 1fr; }
 }
 
+/* ---------- Teknologi & Perangkat (3-Lane Editorial Marquee) ---------- */
+.tech-showcase {
+  margin-top: clamp(52px, 7vw, 84px);
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+.tech-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 12px 24px; margin-bottom: 26px;
+}
+.tech-head h3 { font-size: clamp(26px, 3vw, 36px); }
+.tech-sub { font-size: 14px; color: var(--ink-muted); }
+
+.tech-lanes { display: grid; gap: 20px; }
+.tech-lane { display: grid; gap: 10px; }
+
+.tech-lane-label {
+  display: inline-flex; align-items: center; gap: 9px;
+  font: 700 14.5px/1.2 var(--display); color: var(--ink);
+}
+.lane-dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.lane-coral .lane-dot { background: var(--coral); }
+.lane-green .lane-dot { background: var(--green); }
+.lane-espresso .lane-dot { background: var(--espresso); }
+
+.tech-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+.tech-track {
+  list-style: none; padding: 4px 0; margin: 0;
+  display: flex; gap: 12px; width: max-content;
+  will-change: transform;
+}
+.tech-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid rgba(43, 27, 20, 0.12);
+  font: 600 14.5px/1 var(--sans); color: var(--ink);
+  white-space: nowrap;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tech-tag:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+.tech-mono {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: grid; place-items: center;
+  font: 700 11px/1 ui-monospace, Consolas, monospace;
+  letter-spacing: -0.02em;
+}
+.lane-coral .tech-mono { background: rgba(201, 77, 32, 0.14); color: var(--coral); }
+.lane-green .tech-mono { background: rgba(31, 122, 76, 0.14); color: var(--green); }
+.lane-espresso .tech-mono { background: var(--espresso); color: var(--marigold); }
+
 /* ---------- Pengalaman (Timeline Runtut) ---------- */
 .timeline { position: relative; padding-left: 34px; max-width: 880px; }
 .timeline-track {
@@ -733,35 +791,6 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
   .contact-grid { grid-template-columns: 1fr; }
   .banner-shapes { opacity: 0.22; }
 }
-
-/* ---------- Modal Viewer CV Utuh ---------- */
-.cv-modal {
-  margin: auto; width: min(94vw, 920px); height: min(90dvh, 840px);
-  padding: 0; border: 0; border-radius: 24px;
-  background: var(--surface); color: var(--ink);
-  overflow: hidden;
-  box-shadow: 0 32px 72px rgba(43, 27, 20, 0.3);
-}
-.cv-modal::backdrop { background: rgba(43, 27, 20, 0.65); }
-.cv-modal-box { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
-.cv-modal-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 16px 22px; border-bottom: 1px solid var(--line);
-}
-.cv-modal-head h2 { font-size: clamp(20px, 2.4vw, 26px); }
-.cv-modal-sub { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
-.cv-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.cv-modal-stage {
-  position: relative; background: var(--surface-soft);
-  display: grid; place-items: center; overflow: hidden;
-}
-.cv-modal-stage iframe { width: 100%; height: 100%; border: 0; background: #ffffff; }
-.cv-modal-state {
-  padding: 32px 24px; max-width: 44ch; text-align: center;
-  display: grid; gap: 8px; color: var(--ink-muted);
-}
-.cv-modal-state strong { font: 700 20px/1.2 var(--display); color: var(--ink); }
-.cv-modal-state[hidden] { display: none; }
 
 .site-footer {
   border-top: 1px solid var(--line);

@@ -1,0 +1,291 @@
+---
+import { projects, classes, journey, certs, certDriveUrl, contact, cvFile } from "../data";
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV · Arham Athillah</title>
+  <meta name="description" content="Curriculum Vitae ATS-friendly Arham Athillah, Web Developer & Visual Designer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="cv-page">
+    <!-- Bar aksi atas (otomatis hilang saat di-print / Save PDF) -->
+    <header class="cv-toolbar">
+      <div class="cv-toolbar-info">
+        <p class="cv-toolbar-kicker">ATS-FRIENDLY RESUME / CV</p>
+        <p class="cv-toolbar-sub">
+          Tersinkron otomatis dengan data portofolio ({projects.length} proyek). Klik Save / Print PDF lalu pilih A4 portrait.
+        </p>
+      </div>
+      <div class="cv-toolbar-actions">
+        <a class="cv-btn cv-btn-ghost" href="/">Kembali ke Portofolio</a>
+        <a class="cv-btn cv-btn-ghost" href={cvFile} target="_blank" rel="noopener">File PDF</a>
+        <button class="cv-btn cv-btn-primary" id="cv-print" type="button">Save / Print PDF</button>
+      </div>
+    </header>
+
+    <!-- Lembar CV A4 -->
+    <main class="cv-sheet">
+      <div class="cv-head">
+        <div class="cv-head-text">
+          <h1>Arham Athillah</h1>
+          <p class="cv-role">Web Developer · Frontend &amp; Backend · Visual Designer</p>
+          <p class="cv-contact-line">
+            <span>Yogyakarta, Indonesia</span>
+            <span aria-hidden="true">·</span>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <span aria-hidden="true">·</span>
+            <a href={contact.github} target="_blank" rel="noopener">github.com/arhmath</a>
+          </p>
+        </div>
+        <div class="cv-photo">
+          <img src="/arham.jpg" alt="Foto Arham Athillah" width="108" height="128" />
+        </div>
+      </div>
+
+      <section class="cv-section">
+        <h2>Ringkasan Profil</h2>
+        <p class="cv-summary">
+          Mahasiswa Teknik Informatika UIN Sunan Kalijaga Yogyakarta dengan sekitar 2 tahun pengalaman membangun aplikasi web (frontend dan backend), sistem IoT berbasis ESP32, serta desain visual (UI/UX, poster, pamflet, dan banner). Terbiasa mengerjakan proyek secara menyeluruh dari perancangan antarmuka hingga deployment, aktif sebagai ICT Facilitator PTIPD UIN Sunan Kalijaga serta Cohort pada program Dicoding by DBS Foundation.
+        </p>
+      </section>
+
+      <section class="cv-section">
+        <h2>Keahlian Teknis</h2>
+        <ul class="cv-skills-list">
+          {classes.map((c) => (
+            <li>
+              <strong>{c.name}:</strong> {c.skills.join(", ")}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2>Proyek Pilihan</h2>
+        <div class="cv-items">
+          {projects.map((p) => (
+            <article class="cv-item">
+              <div class="cv-item-head">
+                <h3>
+                  {p.title}
+                  <span class="cv-item-sub"> · {p.sub}</span>
+                </h3>
+                <span class="cv-item-meta">{p.done ? "Selesai" : "Dalam pengembangan"}</span>
+              </div>
+              <p class="cv-item-stack">
+                <strong>Stack:</strong> {p.stack.join(", ")}
+                {p.link && (
+                  <>
+                    {" · "}
+                    <a href={p.link} target="_blank" rel="noopener">{p.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+                  </>
+                )}
+              </p>
+              <p class="cv-item-desc">{p.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Pengalaman</h2>
+        <div class="cv-items">
+          {journey.map((j) => (
+            <article class="cv-item">
+              <div class="cv-item-head">
+                <h3>
+                  {j.role}
+                  <span class="cv-item-sub"> · {j.where}</span>
+                </h3>
+                <span class="cv-item-meta">{j.when}</span>
+              </div>
+              <p class="cv-item-desc">{j.note}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Pendidikan</h2>
+        <article class="cv-item">
+          <div class="cv-item-head">
+            <h3>
+              UIN Sunan Kalijaga Yogyakarta
+              <span class="cv-item-sub"> · Teknik Informatika</span>
+            </h3>
+            <span class="cv-item-meta">Aktif</span>
+          </div>
+          <p class="cv-item-desc">Fakultas Sains dan Teknologi.</p>
+        </article>
+      </section>
+
+      <section class="cv-section">
+        <h2>Sertifikat &amp; Pencapaian</h2>
+        <ul class="cv-cert-list">
+          {certs.map((c) => (
+            <li>
+              <strong>{c.title}</strong> ({c.by})
+            </li>
+          ))}
+          {certDriveUrl && (
+            <li>
+              <strong>Arsip Sertifikat Dicoding by DBS Foundation:</strong>{" "}
+              <a href={certDriveUrl} target="_blank" rel="noopener">Google Drive Folder</a>
+            </li>
+          )}
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("cv-print")?.addEventListener("click", () => window.print());
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --paper: #ffffff;
+      --ink: #1e1815;
+      --muted: #554842;
+      --accent: #b8441b;
+      --line: #e2dcd5;
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 14px/1.58 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .cv-page {
+      width: min(920px, 100% - 28px);
+      margin: 24px auto 56px;
+      display: grid;
+      gap: 18px;
+    }
+
+    /* Toolbar atas */
+    .cv-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px 20px;
+      padding: 16px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(30, 24, 21, 0.04);
+    }
+    .cv-toolbar-kicker {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 2px;
+    }
+    .cv-toolbar-sub { font-size: 13px; color: var(--muted); }
+    .cv-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cv-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 40px; padding: 8px 16px; border-radius: 999px;
+      font: 600 13.5px/1 var(--sans); text-decoration: none; cursor: pointer;
+      border: 1.5px solid var(--line); transition: background-color 0.2s, border-color 0.2s;
+    }
+    .cv-btn-ghost { background: var(--paper); color: var(--ink); }
+    .cv-btn-ghost:hover { border-color: var(--ink); text-decoration: none; }
+    .cv-btn-primary { background: #2b1b14; color: #fff8f0; border-color: #2b1b14; }
+    .cv-btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Kertas A4 */
+    .cv-sheet {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(24px, 5vw, 52px);
+      box-shadow: 0 18px 48px rgba(30, 24, 21, 0.06);
+      display: grid;
+      gap: 22px;
+    }
+
+    .cv-head {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px; align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .cv-head h1 {
+      font: 800 clamp(28px, 4vw, 38px)/1.05 var(--display);
+      letter-spacing: -0.02em;
+    }
+    .cv-role {
+      margin-top: 6px;
+      font-size: 15px; font-weight: 700; color: var(--accent);
+    }
+    .cv-contact-line {
+      margin-top: 8px;
+      display: flex; flex-wrap: wrap; gap: 6px 10px;
+      font-size: 13px; color: var(--muted);
+    }
+    .cv-photo {
+      width: 96px; height: 116px;
+      border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f2ece4;
+    }
+    .cv-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 24%;
+      transform: scale(1.18);
+      transform-origin: 50% 28%;
+    }
+
+    .cv-section { display: grid; gap: 10px; }
+    .cv-section h2 {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      padding-bottom: 6px; border-bottom: 1px solid var(--line);
+    }
+    .cv-summary { color: var(--ink); line-height: 1.62; }
+
+    .cv-skills-list, .cv-cert-list {
+      list-style: none; padding: 0; display: grid; gap: 5px;
+    }
+    .cv-cert-list { padding-left: 18px; list-style: disc; }
+
+    .cv-items { display: grid; gap: 14px; }
+    .cv-item { display: grid; gap: 3px; break-inside: avoid; }
+    .cv-item-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px;
+    }
+    .cv-item-head h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .cv-item-sub { font-weight: 500; color: var(--muted); }
+    .cv-item-meta { font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .cv-item-stack { font-size: 12.5px; color: var(--muted); }
+    .cv-item-desc { font-size: 13.5px; color: var(--ink); line-height: 1.55; }
+
+    @media (max-width: 600px) {
+      .cv-head { grid-template-columns: 1fr; }
+      .cv-photo { order: -1; }
+    }
+
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      .cv-page { width: 100%; margin: 0; }
+      .cv-toolbar { display: none; }
+      .cv-sheet { border: 0; box-shadow: none; padding: 0; border-radius: 0; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</body>
+</html>
