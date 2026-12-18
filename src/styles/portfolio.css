@@ -190,7 +190,7 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
   position: relative; z-index: 3;
   width: min(76%, 320px); aspect-ratio: 4 / 5;
   border-radius: 160px 160px 28px 28px;
-  overflow: hidden; background: var(--surface-soft);
+  overflow: hidden; background: var(--marigold);
   border: 4px solid var(--surface);
   box-shadow: 0 24px 50px rgba(43, 27, 20, 0.14);
   transform-style: preserve-3d;
@@ -391,15 +391,15 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
   position: relative;
   border-radius: 26px; overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: var(--surface-soft);
+  background: linear-gradient(160deg, var(--surface-soft) 0%, #f2dcc6 100%);
   border: 1px solid var(--line);
   box-shadow: 0 24px 54px rgba(43, 27, 20, 0.1);
 }
 .about-photo-frame img {
   width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 28%;
-  transform: scale(1.18);
-  transform-origin: 50% 32%;
+  object-fit: cover; object-position: 50% 42%;
+  transform: scale(1.26);
+  transform-origin: 50% 46%;
   will-change: transform;
 }
 .about-photo-bar {
@@ -476,7 +476,69 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
   .metric-cell:last-child { border-bottom: 0; }
 }
 
-/* ---------- Keahlian (4 Kartu Pilar + 3-Lane Tech Marquee) ---------- */
+/* ---------- Keahlian (Cutout Portrait + 4 Kartu Pilar + 3-Col Matrix) ---------- */
+.skills-cutout-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.55fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: end;
+}
+.skills-cutout {
+  position: relative;
+  display: grid; place-items: end center;
+  overflow: hidden;
+  padding-top: 24px;
+}
+.skills-cutout-halo {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 86%; aspect-ratio: 1 / 1;
+  border-radius: 180px 180px 28px 28px;
+  background: linear-gradient(180deg, var(--surface-soft) 0%, #f3dfc8 100%);
+  border: 1px solid var(--line);
+  z-index: 0;
+}
+.skills-cutout img {
+  position: relative; z-index: 1;
+  width: 100%; height: auto;
+  object-fit: contain;
+  margin-top: -18%;
+  filter: drop-shadow(0 16px 28px rgba(43, 27, 20, 0.16));
+}
+.skills-right { display: grid; gap: 20px; }
+
+.roles-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: clamp(22px, 3vw, 30px);
+  border-radius: 22px;
+  background: var(--espresso);
+  color: #fff8f0;
+}
+.role-col { display: grid; gap: 12px; align-content: start; }
+.role-col h3 { font-size: 16.5px; font-weight: 700; }
+.role-coral h3 { color: #ff9c78; }
+.role-green h3 { color: #7be0a7; }
+.role-gold h3 { color: var(--marigold); }
+.role-col ul {
+  list-style: none; padding: 0; display: grid; gap: 8px;
+  font-size: 13.5px; line-height: 1.5; color: rgba(255, 248, 240, 0.86);
+}
+.role-col li {
+  position: relative; padding-left: 14px;
+}
+.role-col li::before {
+  content: ""; position: absolute; left: 0; top: 8px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255, 248, 240, 0.55);
+}
+
+@media (max-width: 1020px) {
+  .skills-cutout-layout { grid-template-columns: 1fr; }
+  .skills-cutout { max-width: 320px; margin-inline: auto; }
+  .roles-matrix { grid-template-columns: 1fr; }
+}
+
 .pillar-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
