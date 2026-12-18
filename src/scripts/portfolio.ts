@@ -431,15 +431,15 @@ function initChoreography() {
     });
   });
 
-  // Keahlian: 4 kartu pilar masuk bergelombang + 3 jalur marquee teknologi GSAP
+  // Keahlian: 4 kartu pilar masuk rapi lalu bersihkan transform agar hover CSS simetris
   gsap.from(".pillar-card", {
-    y: 34,
-    scale: 0.96,
+    y: 22,
     opacity: 0,
-    duration: 0.75,
-    stagger: { amount: 0.35, from: "start" },
+    duration: 0.65,
+    stagger: 0.08,
     ease: "power3.out",
-    scrollTrigger: { trigger: ".pillar-cards", start: "top 84%", once: true },
+    clearProps: "transform",
+    scrollTrigger: { trigger: ".pillar-cards", start: "top 88%", once: true },
   });
 
   $$<HTMLElement>("[data-tech-marquee]").forEach((track, i) => {
