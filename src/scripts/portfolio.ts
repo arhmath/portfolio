@@ -442,6 +442,36 @@ function initChoreography() {
     scrollTrigger: { trigger: ".pillar-cards", start: "top 88%", once: true },
   });
 
+  // Spotlight lokal & kursor bulat kustom (khusus desktop pointer-fine)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const orb = $(".cursor-orb");
+    document.documentElement.classList.add("has-cursor");
+    const orbX = gsap.quickTo(orb, "left", { duration: 0.18, ease: "power3.out" });
+    const orbY = gsap.quickTo(orb, "top", { duration: 0.18, ease: "power3.out" });
+
+    addEventListener("pointermove", (e) => {
+      orb.classList.add("is-visible");
+      orbX(e.clientX);
+      orbY(e.clientY);
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => orb.classList.remove("is-visible"));
+
+    $$<HTMLElement>(".pillar-card").forEach((card) => {
+      card.addEventListener("pointerenter", () => orb.classList.add("is-card"));
+      card.addEventListener("pointerleave", () => orb.classList.remove("is-card"));
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }, { passive: true });
+    });
+
+    $$<HTMLElement>("a, button, .work-panel, .cert-row").forEach((el) => {
+      el.addEventListener("pointerenter", () => orb.classList.add("is-link"));
+      el.addEventListener("pointerleave", () => orb.classList.remove("is-link"));
+    });
+  }
+
   $$<HTMLElement>("[data-tech-marquee]").forEach((track, i) => {
     const dir = track.dataset.techMarquee;
     const dur = 26 + i * 4;

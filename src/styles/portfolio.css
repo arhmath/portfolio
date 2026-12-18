@@ -484,46 +484,63 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
 }
 
 .pillar-card {
-  position: relative;
+  position: relative; overflow: hidden;
   padding: clamp(22px, 3vw, 30px);
   border-radius: 22px;
   background: var(--surface);
   border: 1.5px solid var(--line);
   display: grid; gap: 12px; align-content: start;
-  transition: transform 0.3s cubic-bezier(.22, 1, .36, 1), border-color 0.25s, box-shadow 0.3s;
+  transition: transform 0.3s cubic-bezier(.22, 1, .36, 1), border-color 0.25s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
 }
+.pillar-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 248, 240, 0.22), transparent 70%);
+  transition: opacity 0.25s ease;
+}
+.pillar-card > * { position: relative; z-index: 1; }
 .pillar-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 42px rgba(43, 27, 20, 0.08);
+  box-shadow: 6px 6px 0 var(--espresso);
 }
+.pillar-card:hover::before { opacity: 1; }
 .pillar-card-top {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .pillar-card-num {
-  font: 800 18px/1 var(--display);
+  font: 800 18px/1 var(--display); transition: color 0.25s;
 }
 .pillar-card-tag {
   padding: 4px 12px; border-radius: 999px;
   font-size: 12px; font-weight: 700;
+  transition: background-color 0.25s, color 0.25s;
 }
 .pillar-coral .pillar-card-num { color: var(--coral); }
 .pillar-coral .pillar-card-tag { background: rgba(201, 77, 32, 0.12); color: var(--coral); }
-.pillar-coral:hover { border-color: var(--coral); }
+.pillar-coral:hover { background: var(--coral); border-color: var(--coral); color: #ffffff; }
 
 .pillar-green .pillar-card-num { color: var(--green); }
 .pillar-green .pillar-card-tag { background: rgba(31, 122, 76, 0.12); color: var(--green); }
-.pillar-green:hover { border-color: var(--green); }
+.pillar-green:hover { background: var(--green); border-color: var(--green); color: #ffffff; }
 
 .pillar-marigold .pillar-card-num { color: #9c6a00; }
 .pillar-marigold .pillar-card-tag { background: rgba(245, 193, 61, 0.28); color: var(--ink); }
-.pillar-marigold:hover { border-color: var(--marigold-hover); }
+.pillar-marigold:hover { background: var(--marigold); border-color: var(--espresso); color: var(--ink); }
+.pillar-marigold:hover::before {
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.45), transparent 70%);
+}
 
 .pillar-espresso .pillar-card-num { color: var(--espresso); }
 .pillar-espresso .pillar-card-tag { background: rgba(61, 32, 22, 0.1); color: var(--espresso); }
-.pillar-espresso:hover { border-color: var(--espresso); }
+.pillar-espresso:hover { background: var(--espresso); border-color: var(--espresso); color: #fff8f0; }
 
-.pillar-card h3 { font-size: clamp(21px, 2.2vw, 26px); color: var(--ink); }
-.pillar-card p { font-size: 15px; line-height: 1.6; color: var(--ink-muted); }
+.pillar-card:hover .pillar-card-num,
+.pillar-card:hover h3,
+.pillar-card:hover p { color: inherit; }
+.pillar-card:hover .pillar-card-tag { background: rgba(255, 255, 255, 0.2); color: inherit; }
+.pillar-marigold:hover .pillar-card-tag { background: rgba(43, 27, 20, 0.14); }
+
+.pillar-card h3 { font-size: clamp(21px, 2.2vw, 26px); color: var(--ink); transition: color 0.25s; }
+.pillar-card p { font-size: 15px; line-height: 1.6; color: var(--ink-muted); transition: color 0.25s; }
 
 @media (max-width: 760px) {
   .pillar-cards { grid-template-columns: 1fr; }
@@ -820,3 +837,31 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; word-b
   font-size: 14.5px; font-weight: 500; color: var(--ink-muted); text-decoration: none;
 }
 .footer-links a:hover { color: var(--coral); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Custom Circular Cursor (Desktop Pointer-Fine) ---------- */
+.cursor-orb {
+  position: fixed; left: 0; top: 0; z-index: 200;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--espresso);
+  border: 2px solid var(--bg);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: width 0.22s cubic-bezier(.22, 1, .36, 1), height 0.22s cubic-bezier(.22, 1, .36, 1), background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+  will-change: transform;
+}
+.cursor-orb.is-visible { opacity: 1; }
+.cursor-orb.is-link {
+  width: 34px; height: 34px;
+  background: rgba(245, 193, 61, 0.28);
+  border-color: var(--coral);
+}
+.cursor-orb.is-card {
+  width: 28px; height: 28px;
+  background: #fff8f0;
+  border-color: var(--marigold);
+  box-shadow: 0 0 22px rgba(255, 248, 240, 0.85);
+}
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor .pillar-card { cursor: none !important; }
+.calm .cursor-orb { display: none; }
