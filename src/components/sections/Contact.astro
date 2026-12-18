@@ -1,5 +1,5 @@
 ---
-import { contact } from "../../data";
+import { contact, cvFile } from "../../data";
 ---
 <section id="kontak" class="section contact" aria-labelledby="contact-title">
   <div class="container">
@@ -10,29 +10,69 @@ import { contact } from "../../data";
         <span class="b-shape b-gold"></span>
       </div>
 
-      <div class="contact-copy">
-        <p class="eyebrow eyebrow-light">Terbuka untuk magang &amp; proyek</p>
-        <h2 id="contact-title">Sedang mencari teman satu tim?</h2>
-        <p class="contact-lead">
-          Saya terbuka untuk kesempatan magang web developer maupun desain visual. Jika ada proyek atau posisi yang pas, mari langsung ngobrol.
-        </p>
-        <div class="contact-actions">
-          {contact.email ? (
-            <a class="btn btn-marigold" href={`mailto:${contact.email}`}>
-              <span>Kirim email ke Arham</span>
-              <span class="btn-dot" aria-hidden="true"></span>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow-light">Terbuka untuk magang &amp; proyek</p>
+          <h2 id="contact-title">Sedang mencari teman satu tim?</h2>
+          <p class="contact-lead">
+            Tulis pesan singkat lewat formulir di samping untuk langsung membuka draft email ke <strong>{contact.email}</strong>, atau lihat kode dan dokumen CV saya.
+          </p>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-light-outline" data-cv-open aria-haspopup="dialog" aria-controls="cv-modal">
+              Lihat CV utuh
+            </button>
+            <a class="btn btn-light-outline" href={contact.github} target="_blank" rel="noopener">
+              GitHub arhmath
             </a>
-          ) : (
-            <span class="btn btn-todo-light">Email belum diisi: tambahkan di <code>src/data.ts</code></span>
-          )}
-          <a class="btn btn-light-outline" href={contact.github} target="_blank" rel="noopener">
-            Lihat GitHub arhmath
-          </a>
+          </div>
         </div>
+
+        <form class="contact-form" id="contact-form" data-email={contact.email} novalidate>
+          <div class="field">
+            <label for="contact-name">Nama</label>
+            <input id="contact-name" name="name" type="text" placeholder="Nama kamu atau tim" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="contact-msg">Pesan</label>
+            <textarea id="contact-msg" name="message" rows="4" placeholder="Ceritakan kebutuhan proyek atau posisi magang..." required></textarea>
+          </div>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+          <button type="submit" class="btn btn-marigold btn-submit">
+            <span>Kirim ke Email</span>
+            <span class="btn-dot" aria-hidden="true"></span>
+          </button>
+        </form>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Pop-up Viewer CV Utuh -->
+<dialog id="cv-modal" class="cv-modal" aria-labelledby="cv-modal-title" data-cv-src={cvFile}>
+  <div class="cv-modal-box">
+    <div class="cv-modal-head">
+      <div>
+        <h2 id="cv-modal-title">Curriculum Vitae · Arham Athillah</h2>
+        <p class="cv-modal-sub">Taruh file PDF di <code>public{cvFile}</code></p>
+      </div>
+      <div class="cv-modal-actions">
+        <a id="cv-download" class="btn btn-marigold btn-sm" href={cvFile} target="_blank" rel="noopener" hidden>
+          Buka / Unduh PDF
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" id="cv-modal-close">Tutup</button>
+      </div>
+    </div>
+
+    <div class="cv-modal-stage">
+      <div class="cv-modal-state" id="cv-loading">Memeriksa dokumen CV...</div>
+      <div class="cv-modal-state" id="cv-empty" hidden>
+        <strong>File CV belum diunggah</strong>
+        <p>Simpan file CV PDF kamu ke <code>public{cvFile}</code>, lalu buka ulang tombol ini untuk melihat pratinjau utuh.</p>
+      </div>
+      <iframe id="cv-frame" title="CV Arham Athillah" width="900" height="720" hidden></iframe>
+    </div>
+  </div>
+</dialog>
 
 <footer class="site-footer">
   <div class="container footer-inner">

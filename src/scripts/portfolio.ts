@@ -279,6 +279,74 @@ if (toggleMoreCerts) {
   });
 }
 
+/* ================= 5c. Pop-up CV Utuh + Formulir Kontak Langsung ================= */
+const cvModal = $<HTMLDialogElement>("#cv-modal");
+const cvSrc = cvModal.dataset.cvSrc || "/cv-arham.pdf";
+const cvLoading = $<HTMLElement>("#cv-loading");
+const cvEmpty = $<HTMLElement>("#cv-empty");
+const cvFrame = $<HTMLIFrameElement>("#cv-frame");
+const cvDownload = $<HTMLAnchorElement>("#cv-download");
+let cvChecked = false;
+
+async function openCvModal() {
+  if (mobileDialog.open) mobileDialog.close();
+  if (!cvModal.open) {
+    cvModal.showModal();
+    if (!reduced()) {
+      gsap.fromTo(cvModal, { opacity: 0, y: 20, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" });
+    }
+  }
+  if (cvChecked) return;
+  cvLoading.hidden = false;
+  cvEmpty.hidden = true;
+  cvFrame.hidden = true;
+  try {
+    const res = await fetch(cvSrc, { method: "HEAD" });
+    const isPdf = res.ok && (res.headers.get("content-type")?.includes("pdf") ?? true);
+    cvChecked = true;
+    cvLoading.hidden = true;
+    if (isPdf) {
+      cvFrame.src = cvSrc;
+      cvFrame.hidden = false;
+      cvDownload.hidden = false;
+    } else {
+      cvEmpty.hidden = false;
+    }
+  } catch {
+    cvLoading.hidden = true;
+    cvEmpty.hidden = false;
+  }
+}
+
+$$<HTMLButtonElement>("[data-cv-open]").forEach((btn) => btn.addEventListener("click", openCvModal));
+$("#cv-modal-close").addEventListener("click", () => cvModal.close());
+cvModal.addEventListener("click", (e) => { if (e.target === cvModal) cvModal.close(); });
+
+const contactForm = $<HTMLFormElement>("#contact-form");
+const contactStatus = $<HTMLElement>("#contact-status");
+contactForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $<HTMLInputElement>("#contact-name").value.trim();
+  const msg = $<HTMLTextAreaElement>("#contact-msg").value.trim();
+  const targetEmail = contactForm.dataset.email || "arhamathillah13@gmail.com";
+
+  if (!name || !msg) {
+    contactStatus.textContent = "Isi nama dan pesan terlebih dahulu sebelum mengirim.";
+    contactStatus.classList.add("is-error");
+    contactStatus.hidden = false;
+    (!name ? $<HTMLInputElement>("#contact-name") : $<HTMLTextAreaElement>("#contact-msg")).focus();
+    return;
+  }
+
+  contactStatus.classList.remove("is-error");
+  contactStatus.textContent = `Membuka aplikasi email untuk mengirim ke ${targetEmail}...`;
+  contactStatus.hidden = false;
+
+  const subject = encodeURIComponent(`Pesan Portofolio dari ${name}`);
+  const body = encodeURIComponent(`Halo Arham,\n\nNama: ${name}\n\n${msg}`);
+  window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+});
+
 /* ================= 6. Koreografi GSAP + Anime.js ================= */
 function initChoreography() {
   // Hero: SplitText + kolase spring (Anime.js)
@@ -372,6 +440,18 @@ function initChoreography() {
       yPercent: depth * -0.45,
       ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.8 },
+    });
+  });
+
+  // Judul tiap bagian: SplitText mask reveal yang bersih
+  $$("main section:not(#atas) h2").forEach((heading) => {
+    const split = SplitText.create(heading, { type: "words", mask: "words" });
+    gsap.from(split.words, {
+      yPercent: 108,
+      duration: 0.85,
+      stagger: 0.045,
+      ease: "expo.out",
+      scrollTrigger: { trigger: heading, start: "top 88%", once: true },
     });
   });
 
@@ -481,6 +561,21 @@ function initChoreography() {
     duration: 0.85,
     ease: "power3.out",
     scrollTrigger: { trigger: ".contact-banner", start: "top 86%", once: true },
+  });
+  gsap.from(".contact-form .field, .contact-form .btn-submit", {
+    y: 18,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.08,
+    ease: "power3.out",
+    scrollTrigger: { trigger: ".contact-form", start: "top 86%", once: true },
+  });
+  gsap.from(".site-footer .footer-inner", {
+    y: 18,
+    opacity: 0,
+    duration: 0.7,
+    ease: "power2.out",
+    scrollTrigger: { trigger: ".site-footer", start: "top 95%", once: true },
   });
 }
 

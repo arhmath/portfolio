@@ -46,4 +46,5 @@ export const certs = [
   { title: "Juara 3 Voli Putra Pekan Olahraga Kampus (POK)", by: "UKM Olahraga UIN Sunan Kalijaga · 2025", img: "/certs/VOLLY.png" },
 ];
 export const certDriveUrl = "https://drive.google.com/drive/folders/105HrX6dYCGJmi9oVlWSn-36UWmUnpn4N?usp=sharing"; // Link folder Google Drive untuk arsip sertifikat Dicoding by DBS Foundation
+export const cvFile = "/cv-arham.pdf"; // Taruh file CV PDF kamu di public/cv-arham.pdf
 export const contact = { github: "https://github.com/arhmath", email: "arhamathillah13@gmail.com" };
