@@ -158,53 +158,7 @@ aboutTabs.forEach((tab, i) => {
 positionIndicator(aboutTabs[0], false);
 window.addEventListener("resize", () => positionIndicator(aboutTabs[activeAbout], false), { passive: true });
 
-/* ================= 5. Tab Keahlian Interaktif (Anime.js Spring) ================= */
-const skillTabs = $$<HTMLButtonElement>("[data-skill-tab]");
-const skillPanels = $$<HTMLElement>("[data-skill-panel]");
-let activeSkill = 0;
-
-function selectSkill(index: number) {
-  if (index === activeSkill && !skillPanels[index].hidden) return;
-  activeSkill = index;
-  skillTabs.forEach((tab, i) => {
-    const on = i === index;
-    tab.classList.toggle("is-active", on);
-    tab.setAttribute("aria-selected", String(on));
-  });
-  skillPanels.forEach((panel, i) => {
-    const on = i === index;
-    panel.hidden = !on;
-    panel.classList.toggle("is-active", on);
-    if (on && !reduced()) {
-      animate($$(".skill-chip", panel), {
-        opacity: [0, 1],
-        translateY: [16, 0],
-        scale: [0.92, 1],
-        delay: stagger(45),
-        ease: createSpring({ stiffness: 260, damping: 18 }),
-      });
-    }
-  });
-}
-
-skillTabs.forEach((tab, i) => {
-  tab.addEventListener("click", () => selectSkill(i));
-  tab.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-      e.preventDefault();
-      const next = (i + 1) % skillTabs.length;
-      skillTabs[next].focus();
-      selectSkill(next);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-      e.preventDefault();
-      const prev = (i - 1 + skillTabs.length) % skillTabs.length;
-      skillTabs[prev].focus();
-      selectSkill(prev);
-    }
-  });
-});
-
-/* ================= 5b. Arsip Sertifikat + Pop-up Lightbox ================= */
+/* ================= 5. Arsip Sertifikat + Pop-up Lightbox ================= */
 const certBtns = $$<HTMLButtonElement>("[data-cert-open]");
 const certModal = $<HTMLDialogElement>("#cert-modal");
 const certImg = $<HTMLImageElement>("#cert-modal-img");
@@ -477,14 +431,15 @@ function initChoreography() {
     });
   });
 
-  // Keahlian: pilar masuk berurutan + 3 jalur marquee teknologi GSAP
-  gsap.from(".pillar-item", {
-    x: 24,
+  // Keahlian: 4 kartu pilar masuk bergelombang + 3 jalur marquee teknologi GSAP
+  gsap.from(".pillar-card", {
+    y: 34,
+    scale: 0.96,
     opacity: 0,
-    duration: 0.7,
-    stagger: 0.1,
+    duration: 0.75,
+    stagger: { amount: 0.35, from: "start" },
     ease: "power3.out",
-    scrollTrigger: { trigger: ".pillar-list", start: "top 84%", once: true },
+    scrollTrigger: { trigger: ".pillar-cards", start: "top 84%", once: true },
   });
 
   $$<HTMLElement>("[data-tech-marquee]").forEach((track, i) => {

@@ -1,37 +1,48 @@
 ---
-import { classes } from "../../data";
-
 const pillars = [
   {
-    title: "Frontend interaktif & responsif",
-    desc: "Membangun antarmuka cepat dengan React, Next.js, Astro, dan gerak yang membantu navigasi.",
+    num: "01",
+    tone: "pillar-coral",
+    tag: "Frontend",
+    title: "Antarmuka interaktif & responsif",
+    desc: "Membangun tampilan web cepat dan nyaman di desktop maupun ponsel dengan React, Next.js, Astro, serta gerak GSAP.",
   },
   {
-    title: "Backend & pengelolaan data",
-    desc: "Menyusun alur data, database, dan autentikasi memakai Python, Django, Laravel, PostgreSQL, Supabase, maupun Firebase.",
+    num: "02",
+    tone: "pillar-green",
+    tag: "Backend",
+    title: "Logika server & pengelolaan data",
+    desc: "Menyusun API, database, dan autentikasi memakai Python, Django, Laravel, PostgreSQL, Supabase, hingga Firebase.",
   },
   {
-    title: "Desain UI dan materi visual",
-    desc: "Merancang antarmuka di Figma hingga poster, pamflet, dan banner untuk kebutuhan acara maupun produk.",
+    num: "03",
+    tone: "pillar-marigold",
+    tag: "Visual",
+    title: "Desain UI dan materi grafis",
+    desc: "Merancang antarmuka di Figma sekaligus membuat poster, pamflet, dan banner untuk kebutuhan acara maupun produk.",
   },
   {
-    title: "Eksperimen IoT & publikasi web",
-    desc: "Mengintegrasikan sensor perangkat keras serta mengelola container dan deployment di Docker, Proxmox VE, Vercel, dan Railway.",
+    num: "04",
+    tone: "pillar-espresso",
+    tag: "Infra & IoT",
+    title: "Perangkat IoT & deployment",
+    desc: "Mengintegrasikan sensor ESP32 dengan Blynk serta mengelola container dan rilis di Docker, Proxmox VE, Vercel, dan Railway.",
   },
 ];
+
 const lanes = [
   {
     label: "Frontend & Animasi",
     tone: "lane-coral",
     dir: "left",
     items: [
-      { name: "React", code: "Re" },
-      { name: "Next.js", code: "Nx" },
-      { name: "Astro", code: "As" },
-      { name: "Vite", code: "Vt" },
-      { name: "GSAP", code: "Gs" },
-      { name: "Three.js", code: "3D" },
-      { name: "Remotion", code: "Rm" },
+      { name: "React", code: "Re", icon: "react/087ea4" },
+      { name: "Next.js", code: "Nx", icon: "nextdotjs/2b1b14" },
+      { name: "Astro", code: "As", icon: "astro/c94d20" },
+      { name: "Vite", code: "Vt", icon: "vite/646cff" },
+      { name: "GSAP", code: "Gs", icon: "greensock/1f7a4c" },
+      { name: "Three.js", code: "3D", icon: "threedotjs/2b1b14" },
+      { name: "Remotion", code: "Rm", icon: "" },
     ],
   },
   {
@@ -39,16 +50,16 @@ const lanes = [
     tone: "lane-green",
     dir: "right",
     items: [
-      { name: "Python", code: "Py" },
-      { name: "Django", code: "Dj" },
-      { name: "Laravel", code: "Lv" },
-      { name: "PostgreSQL", code: "Pg" },
-      { name: "Supabase", code: "Sb" },
-      { name: "Firebase", code: "Fb" },
-      { name: "Docker", code: "Dk" },
-      { name: "Proxmox VE", code: "Px" },
-      { name: "Vercel", code: "Vc" },
-      { name: "Railway", code: "Rw" },
+      { name: "Python", code: "Py", icon: "python/3776ab" },
+      { name: "Django", code: "Dj", icon: "django/092e20" },
+      { name: "Laravel", code: "Lv", icon: "laravel/ff2d20" },
+      { name: "PostgreSQL", code: "Pg", icon: "postgresql/336791" },
+      { name: "Supabase", code: "Sb", icon: "supabase/1f7a4c" },
+      { name: "Firebase", code: "Fb", icon: "firebase/dd2c00" },
+      { name: "Docker", code: "Dk", icon: "docker/2496ed" },
+      { name: "Proxmox VE", code: "Px", icon: "proxmox/e57000" },
+      { name: "Vercel", code: "Vc", icon: "vercel/2b1b14" },
+      { name: "Railway", code: "Rw", icon: "railway/2b1b14" },
     ],
   },
   {
@@ -56,75 +67,41 @@ const lanes = [
     tone: "lane-espresso",
     dir: "left",
     items: [
-      { name: "Figma", code: "Fg" },
-      { name: "UI/UX", code: "Ux" },
-      { name: "IoT", code: "Io" },
-      { name: "ESP32", code: "E3" },
-      { name: "Blynk", code: "Bl" },
-      { name: "Git", code: "Gt" },
-      { name: "GitHub", code: "Gh" },
-      { name: "Unity", code: "Un" },
+      { name: "Figma", code: "Fg", icon: "figma/f24e1e" },
+      { name: "UI/UX", code: "Ux", icon: "" },
+      { name: "IoT", code: "Io", icon: "" },
+      { name: "ESP32", code: "E3", icon: "espressif/e7352c" },
+      { name: "Blynk", code: "Bl", icon: "blynk/1f7a4c" },
+      { name: "Git", code: "Gt", icon: "git/f05032" },
+      { name: "GitHub", code: "Gh", icon: "github/2b1b14" },
+      { name: "Unity", code: "Un", icon: "unity/2b1b14" },
     ],
   },
 ];
 ---
 <section id="keahlian" class="section skills" aria-labelledby="skills-title">
-  <div class="container skills-grid">
-    <div class="skills-interactive">
-      <div class="skills-tabs" role="tablist" aria-label="Kategori keahlian">
-        {classes.map((c, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`skill-tab-${i}`}
-            class={`skill-tab ${i === 0 ? "is-active" : ""}`}
-            aria-selected={i === 0 ? "true" : "false"}
-            aria-controls={`skill-panel-${i}`}
-            data-skill-tab={i}
-          >
-            <span class="skill-tab-num">0{i + 1}</span>
-            <span>{c.name}</span>
-          </button>
-        ))}
+  <div class="container">
+    <div class="section-head section-head-split">
+      <div>
+        <p class="eyebrow">Keahlian</p>
+        <h2 id="skills-title">Empat jalur yang saya kuasai</h2>
       </div>
-
-      <div class="skills-stage">
-        {classes.map((c, i) => (
-          <div
-            id={`skill-panel-${i}`}
-            role="tabpanel"
-            aria-labelledby={`skill-tab-${i}`}
-            class={`skill-panel ${i === 0 ? "is-active" : ""}`}
-            data-skill-panel={i}
-            hidden={i !== 0}
-          >
-            <p class="skill-panel-kicker">Perangkat &amp; bahasa · 0{i + 1}</p>
-            <h3>{c.name}</h3>
-            <ul class="skill-chips" aria-label={`Daftar skill ${c.name}`}>
-              {c.skills.map((s) => <li class="skill-chip">{s}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div class="skills-pillars">
-      <p class="eyebrow">Keahlian</p>
-      <h2 id="skills-title">Empat jalur yang saya kuasai</h2>
-      <p class="skills-lead">
+      <p class="section-sub">
         Dari antarmuka browser, logika server, desain grafis, sampai eksperimen perangkat IoT.
       </p>
-      <ul class="pillar-list">
-        {pillars.map((item) => (
-          <li class="pillar-item">
-            <span class="pillar-mark" aria-hidden="true"></span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+    </div>
+
+    <div class="pillar-cards">
+      {pillars.map((item) => (
+        <article class={`pillar-card ${item.tone}`}>
+          <div class="pillar-card-top">
+            <span class="pillar-card-num">{item.num}</span>
+            <span class="pillar-card-tag">{item.tag}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </article>
+      ))}
     </div>
   </div>
 
@@ -148,13 +125,45 @@ const lanes = [
             <ul class="tech-track" data-tech-marquee={lane.dir}>
               {lane.items.map((item) => (
                 <li class="tech-tag">
-                  <span class="tech-mono" aria-hidden="true">{item.code}</span>
+                  {item.icon ? (
+                    <>
+                      <img
+                        class="tech-logo"
+                        src={`https://cdn.simpleicons.org/${item.icon}`}
+                        alt=""
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+                      />
+                      <span class="tech-mono" aria-hidden="true" hidden>{item.code}</span>
+                    </>
+                  ) : (
+                    <span class="tech-mono" aria-hidden="true">{item.code}</span>
+                  )}
                   <span>{item.name}</span>
                 </li>
               ))}
               {lane.items.map((item) => (
                 <li class="tech-tag" aria-hidden="true">
-                  <span class="tech-mono">{item.code}</span>
+                  {item.icon ? (
+                    <>
+                      <img
+                        class="tech-logo"
+                        src={`https://cdn.simpleicons.org/${item.icon}`}
+                        alt=""
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+                      />
+                      <span class="tech-mono" hidden>{item.code}</span>
+                    </>
+                  ) : (
+                    <span class="tech-mono">{item.code}</span>
+                  )}
                   <span>{item.name}</span>
                 </li>
               ))}
